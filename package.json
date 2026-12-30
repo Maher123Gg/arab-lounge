@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "lint": "node --check server.js && node -e \"const fs=require('fs'),vm=require('vm');for(const m of fs.readFileSync('public/index.html','utf8').matchAll(/<script\\\\b[^>]*>([\\\\s\\\\S]*?)<\\\\/script>/gi))new vm.Script(m[1]);\"",
+    "lint": "node --check server.js && node --check public/js/app.js && node --check public/js/ui.js",
     "build": "npm run lint",
     "test": "npm run lint && node -e \"const assert=require('assert'),fs=require('fs');const sql=fs.readFileSync('db/schema.sql','utf8');for(const t of ['users','rooms','messages','friendships','favorites','presence'])assert(sql.includes('CREATE TABLE IF NOT EXISTS '+t));assert.equal((sql.match(/'room-[0-9]+'/g)||[]).length,35);console.log('Schema smoke checks passed')\""
   },
