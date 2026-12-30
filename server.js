@@ -16,6 +16,31 @@ app.get(['/health','/api/health'],async(req,res)=>{let db='memory';if(pool){try{
 app.get('/api/rooms',(req,res)=>res.json(rooms));
 app.post('/api/auth/register',async(req,res)=>{try{if(!pool)return res.status(503).json({error:'التسجيل الدائم يحتاج ربط قاعدة البيانات أولاً'});const username=cleanName(req.body.username),password=String(req.body.password||'');if(username.length<3||!/^[\p{L}\p{N}_ .-]+$/u.test(username))return res.status(400).json({error:'الاسم يجب أن يكون 3 أحرف على الأقل وبلا رموز غير مسموحة'});if(password.length<8||password.length>128)return res.status(400).json({error:'كلمة المرور يجب أن تكون 8 أحرف على الأقل'});const salt=crypto.randomBytes(16).toString('hex'),digest=hashPass(password,salt);const q=await pool.query('INSERT INTO users(username,password_hash,password_salt) VALUES($1,$2,$3) RETURNING id,username,avatar,status,bio',[username,digest,salt]);const u=q.rows[0];res.json({token:tokenFor(String(u.id)),user:u});}catch(e){res.status(e.code==='23505'?409:500).json({error:e.code==='23505'?'الاسم مستخدم بالفعل':'تعذر إنشاء الحساب'});}});
 app.post('/api/auth/login',async(req,res)=>{try{if(!pool)return res.status(503).json({error:'تسجيل الأعضاء غير متاح قبل ربط قاعدة البيانات'});const username=cleanName(req.body.username),q=await pool.query('SELECT * FROM users WHERE lower(username)=lower($1)',[username]),u=q.rows[0];if(!u||!crypto.timingSafeEqual(Buffer.from(hashPass(String(req.body.password||''),u.password_salt),'hex'),Buffer.from(u.password_hash,'hex')))return res.status(401).json({error:'اسم المستخدم أو كلمة المرور غير صحيحة'});res.json({token:tokenFor(String(u.id)),user:{id:u.id,username:u.username,avatar:u.avatar,status:u.status,bio:u.bio}});}catch{res.status(500).json({error:'تعذر تسجيل الدخول'});}});
+
+const emailCodes=new Map(), emailRate=new Map();
+function emailLimit(key,max,ms){const now=Date.now();let v=emailRate.get(key);if(!v||v.until<now)v={n:0,until:now+ms};if(v.n>=max)return false;v.n++;emailRate.set(key,v);return true;}
+setInterval(()=>{for(const [k,v] of emailCodes)if(v.expires<Date.now())emailCodes.delete(k);for(const [k,v] of emailRate)if(v.until<Date.now())emailRate.delete(k)},60000).unref();
+const normalizeEmail=v=>String(v||'').trim().toLowerCase();
+const codeDigest=(email,code)=>crypto.createHmac('sha256',secret).update(email+':'+code).digest('hex');
+app.post('/api/auth/email/send',async(req,res)=>{
+ if(!pool||!process.env.RESEND_API_KEY)return res.status(503).json({error:'خدمة البريد غير مهيأة'});
+ const email=normalizeEmail(req.body.email);
+ if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return res.status(400).json({error:'أدخل بريداً صالحاً'});
+ if(!emailLimit('ip:'+req.ip,10,3600000)||!emailLimit('email:'+email,3,3600000)||emailCodes.size>=10000)return res.status(429).json({error:'حاول لاحقاً'});
+ const old=emailCodes.get(email);if(old&&old.sent+60000>Date.now())return res.status(429).json({error:'انتظر دقيقة'});
+ const code=String(crypto.randomInt(100000,1000000)),entry={digest:codeDigest(email,code),expires:Date.now()+300000,sent:Date.now(),attempts:0};emailCodes.set(email,entry);
+ try{const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.RESEND_FROM||'onboarding@resend.dev',to:[email],subject:'رمز تأكيد لمة العرب',text:'رمز التأكيد: '+code+' — صالح لمدة خمس دقائق.'}),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();res.json({ok:true});}catch{if(emailCodes.get(email)===entry)emailCodes.delete(email);res.status(502).json({error:'تعذر إرسال الرمز؛ تحقق من إعدادات البريد'});}
+});
+app.post('/api/auth/email/register',async(req,res)=>{
+ if(!pool)return res.status(503).json({error:'قاعدة البيانات غير متاحة'});
+ const email=normalizeEmail(req.body.email),username=cleanName(req.body.username),password=String(req.body.password||''),code=String(req.body.code||'');
+ if(username.length<3||!/^[\p{L}\p{N}_ .-]+$/u.test(username)||password.length<8||password.length>128)return res.status(400).json({error:'أدخل اسماً صالحاً وكلمة مرور من 8 أحرف على الأقل'});
+ const v=emailCodes.get(email);if(!v||v.expires<Date.now()||v.attempts>=5)return res.status(400).json({error:'اطلب رمزاً جديداً'});
+ v.attempts++;if(!/^\d{6}$/.test(code)||!crypto.timingSafeEqual(Buffer.from(v.digest,'hex'),Buffer.from(codeDigest(email,code),'hex')))return res.status(400).json({error:'الرمز غير صحيح'});
+ emailCodes.delete(email);
+ try{const salt=crypto.randomBytes(16).toString('hex');const q=await pool.query('INSERT INTO users(username,password_hash,password_salt,email) VALUES($1,$2,$3,$4) RETURNING id,username,avatar,status,bio',[username,hashPass(password,salt),salt,email]);const u=q.rows[0];res.json({token:tokenFor(String(u.id)),user:u});}catch(e){res.status(e.code==='23505'?409:500).json({error:'تعذر إنشاء الحساب؛ قد يكون الاسم أو البريد مستخدماً'});}
+});
+
 function bearer(req){return verifyToken((req.headers.authorization||'').replace(/^Bearer\s+/i,''))}
 app.get('/api/me',async(req,res)=>{const id=bearer(req);if(!id||!pool)return res.status(401).json({error:'يلزم تسجيل الدخول'});const q=await pool.query('SELECT id,username,avatar,status,bio,created_at,xp,level,is_vip,theme FROM users WHERE id=$1',[id]);q.rowCount?res.json(q.rows[0]):res.status(401).json({error:'الحساب غير موجود'});});
 app.patch('/api/me',async(req,res)=>{const id=bearer(req);if(!id||!pool)return res.status(401).json({error:'يلزم تسجيل الدخول'});const status=String(req.body.status||'').slice(0,80),bio=String(req.body.bio||'').slice(0,240);const q=await pool.query('UPDATE users SET status=$2,bio=$3 WHERE id=$1 RETURNING id,username,avatar,status,bio',[id,status,bio]);res.json(q.rows[0]);});
