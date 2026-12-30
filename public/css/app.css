@@ -38,3 +38,41 @@ body :is(.avatar,.miniAvatar,#peopleList .avatar){background:var(--mine)!importa
 #royalTools,#quickEmoji{display:none!important}form{padding:9px 12px;gap:7px;flex-shrink:0;align-items:center}input{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:9px}#msg{min-width:0;min-height:42px;font-size:16px;padding:8px 12px}form button{height:42px;min-width:42px;padding:8px;border-radius:9px}body .primary,body form .primary{background:var(--accent)!important;color:var(--bg)!important;border:0!important}#royalProfile{padding:12px;border-radius:9px}#royalRadio{border-radius:9px}nav{display:none}#gate,#settings{background:#0009;z-index:20}#gate .card,.card{border:1px solid var(--line)!important;border-radius:14px;padding:20px}.card button{border:1px solid var(--line);border-radius:8px}.themegrid button{background:var(--mine)!important;color:var(--ink)!important;border:1px solid var(--line)!important;min-height:64px}.themegrid button.chosen{outline:2px solid var(--accent)}.toolsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.toolsGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;font-size:13px}.toolsGrid svg{width:22px;height:22px}.vip{color:var(--muted);border-color:var(--line)}.roomCategory{font-size:12px;color:var(--muted);padding:10px 6px 4px}
 @media(max-width:900px){main{grid-template-columns:200px minmax(0,1fr) 190px}}
 @media(max-width:760px){header{height:52px;padding:0 9px;gap:5px}header strong{font-size:18px}header button,#royalAccount button{min-width:34px;height:36px;padding:6px}#status{font-size:10px;max-width:75px}main{display:flex;position:relative}main>section{display:flex!important;width:100%;flex:1}main>aside{display:none!important;position:absolute;inset-block:0;width:min(85%,320px);z-index:8;border:1px solid var(--line)}body[data-view=rooms] #rooms{display:block!important;inset-inline-start:0}body[data-view=people] #people{display:block!important;inset-inline-end:0}nav{display:flex;flex-shrink:0;padding:4px 3px max(4px,env(safe-area-inset-bottom))}nav button{min-width:0;min-height:48px;font-size:11px;padding:4px 2px;border-radius:8px}nav svg{width:21px;height:21px;margin-bottom:3px}#messages{padding:10px;gap:7px}body #messages .bubble{max-width:84%}form{padding:7px;gap:5px}form button{min-width:38px;padding:6px}#settings{place-items:end center;padding:0}#settings .card{width:100%;max-height:85dvh;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+
+/* Screenshot-inspired classic Arabic chat */
+body{--bg:#f4f8f9!important;--card:#fff!important;--ink:#17232a!important;--muted:#64747d!important;--line:#d5dde2!important;--mine:#dff3fa!important;font-family:Tahoma,Arial,sans-serif}
+body[data-look=dark]{--bg:#20262c!important;--card:#30383f!important;--ink:#f4f4f4!important;--line:#48545c!important}
+body :is(header,nav,form,#heading){background:linear-gradient(#fff,#d7e2eb)!important;color:#437eb2!important}
+body header strong{color:#087b99!important}header{height:44px}body #messages{padding:0;gap:0}
+body #messages .bubble,body #messages .bubble.mine{display:block;width:100%;max-width:none;align-self:stretch;border:0!important;border-radius:0;padding:9px 8px;min-height:42px;background:#f4f8f9!important;color:#111!important;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+body #messages .bubble:nth-of-type(even){background:#fffde4!important}
+body #messages .bubble b{display:inline;color:#3976bd!important;font-size:inherit;margin:0}
+body #messages .bubble b:after{content:": "}
+body #messages .bubble>div:not(.bigEmoji){display:inline;color:inherit!important}
+body #messages .bubble small{display:none}
+body #messages .miniAvatar{display:inline-flex;float:right;width:34px;height:34px;margin:0 0 0 6px;vertical-align:middle;border:2px solid #08a8c9!important;background:#d9e8ed!important;color:#467183!important}
+body #messages .bubble:nth-of-type(3n) .miniAvatar{border-color:#f38edc!important}
+body #messages .bubble:nth-of-type(3n) b{color:#8b479e!important}
+body #messages .bubble .animatedEmoji{animation:emojiDance 1.5s infinite!important}
+body #roomList button{width:100%;min-height:48px;border:0!important;border-bottom:1px solid #e6e6e6!important;border-radius:0;background:#fff!important;color:#111!important;font-size:16px}
+body #roomList button.active{background:#dff3fa!important}
+body #roomList .avatar{width:35px;height:35px;font-size:24px;border:0!important;background:transparent!important}
+body #roomList small{margin-inline-start:auto;border-radius:20px;background:#eee;padding:3px 9px;color:#111!important;font-weight:bold}
+#roomList small:before{content:"● ";color:#79b50c}
+.roomCategory{display:none}body #msg{background:#fff!important;border:1px solid #aaa!important;border-radius:40px;font-size:17px}
+body form .primary{border-radius:50%;background:#ffa900!important;color:white!important}
+body nav button{color:#437eb2!important;font-size:14px}nav svg{display:none}
+body #gate{background:#052631!important;display:flex;align-items:center;justify-content:center;overflow:auto;padding:0}
+body #gate.hidden{display:none!important}
+#landing{width:100%;min-height:100%;text-align:center;color:#fff;background:repeating-conic-gradient(from 25deg at 20% 65%,transparent 0deg 7deg,#d86d4c55 7.3deg 7.8deg,transparent 8deg 14deg),repeating-conic-gradient(from 0deg at 85% 30%,transparent 0deg 10deg,#5fbad655 10.4deg 11deg,transparent 11.5deg 19deg),#071b30;padding-bottom:24px}
+#landing h1{font-size:38px;margin:20px 0 5px}#landing p{font-size:21px;line-height:1.5;margin:8px 18px 22px}
+#landing .landingBrand{background:#032832;padding:16px;text-align:right;font-size:26px;font-weight:bold;color:#1bb2d0}
+#landing .welcomeBox{background:#fff;color:#35434b;margin:18px auto 28px;width:89%;min-height:120px;display:grid;place-items:center;padding:20px}
+#landing button{display:block;width:min(75%,340px);margin:10px auto;border:0;border-radius:50px;padding:17px;font-size:21px;color:#fff;background:#032832}
+#landing button.member{background:#79b50c}
+body #gate .card{position:absolute;width:min(91%,460px);max-height:90%;overflow:auto;background:white!important;color:#333!important;border-radius:18px;padding:18px}
+body #gate .card input,body #gate .card select{background:#f0f0f0!important;color:#333!important;border:1px solid #ddd!important}
+body #gate .card .primary{background:#00afd0!important;color:white!important}
+body #gate .card[hidden],#landing[hidden]{display:none!important}
+body #gate .card h2{color:#032832!important}
+@media(max-width:760px){body #rooms,body #people{width:89%;max-width:none;background:#fff!important;padding:8px;box-shadow:0 0 0 100vw #0003!important}body #people{inset-inline-start:0;inset-inline-end:auto}body #messages .bubble,body #messages .bubble.mine{max-width:none}#levelbar{display:none}#heading{min-height:32px;padding:3px 8px}#heading .avatar{display:none}nav{padding:0;min-height:44px}nav button{min-height:44px;border-radius:0}form{padding:4px}body #settings .card{background:#fff!important;color:#222!important}}
