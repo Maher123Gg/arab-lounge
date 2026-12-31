@@ -55,3 +55,6 @@ INSERT INTO rooms(name,slug) VALUES ('العامة','room-1'),
 ('الألعاب','room-34'),
 ('التعارف','room-35') ON CONFLICT(name) DO NOTHING;
 UPDATE messages SET room_id=rooms.id FROM rooms WHERE messages.room=rooms.name AND messages.room_id IS NULL;
+
+CREATE TABLE IF NOT EXISTS diary_likes(post_id BIGINT REFERENCES diary_posts(id) ON DELETE CASCADE,user_id BIGINT REFERENCES users(id) ON DELETE CASCADE,created_at TIMESTAMPTZ DEFAULT now(),PRIMARY KEY(post_id,user_id));
+CREATE INDEX IF NOT EXISTS diary_posts_created_idx ON diary_posts(created_at DESC);
