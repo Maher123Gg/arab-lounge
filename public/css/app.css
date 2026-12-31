@@ -181,3 +181,45 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  main.layout>.chat{background:#fff!important}
  nav#nav{background:#fff!important}
 }
+
+
+/* Final layout polish: clearer hierarchy and calmer controls */
+#royalAccount{display:flex;align-items:center;gap:8px}
+#royalAccount .desktopBadge{padding:5px 10px;border-radius:999px;background:#e8f5fb;color:#28718f;border:1px solid #d0e7f1;font-size:11px}
+#status{padding:5px 10px;border-radius:999px;background:#edf7f4;color:#28785e!important;border:1px solid #d5eee4;white-space:nowrap}
+#themeOpen{font-weight:600}
+.room-bar{display:flex;align-items:center}
+#heading #roomCount{margin-inline-start:auto;padding:5px 9px;border-radius:999px;background:#eaf5fa;color:#4e7b91}
+#heading button{background:#fff!important;color:#28647f!important;border:1px solid #d6e7ef!important;border-radius:10px;padding:7px 11px}
+#levelbar{display:flex;align-items:center}
+#levelbar progress{height:7px;border-radius:99px;overflow:hidden}
+#messages{scrollbar-width:thin;scrollbar-color:#b9d6e4 transparent}
+#messages::-webkit-scrollbar{width:7px}
+#messages::-webkit-scrollbar-thumb{background:#c5dce8;border-radius:99px}
+#form{display:flex;align-items:center}
+#form #msg{flex:1;min-width:0}
+#form button{flex-shrink:0}
+#nav{display:flex;align-items:stretch;justify-content:space-around;gap:5px}
+#nav button{flex:1;min-width:0;padding:8px 5px;font-weight:600}
+@media(min-width:761px){
+ header.topbar{display:flex;align-items:center}
+ #royalAccount{margin-inline-start:auto}
+ #themeOpen{order:3}
+ #status{order:4}
+ main.layout{align-items:stretch;min-height:0}
+ main.layout>aside{min-width:0}
+ section.chat{min-width:0}
+ #peopleList,#roomList{scrollbar-width:thin;scrollbar-color:#c5dce8 transparent}
+}
+@media(max-width:760px){
+ header.topbar{display:flex;align-items:center;justify-content:space-between}
+ header strong{white-space:nowrap}
+ #royalAccount{gap:4px}
+ #royalAccount .desktopBadge{display:none}
+ #status{font-size:9px;padding:3px 6px}
+ #themeOpen{white-space:nowrap}
+ #heading #roomCount{font-size:10px;padding:3px 6px}
+ #levelbar{font-size:10px;min-height:28px}
+ #nav{gap:2px;padding-inline:3px}
+ #nav button{font-size:10px;line-height:1.2;padding:6px 2px}
+}
