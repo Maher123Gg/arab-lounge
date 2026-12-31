@@ -263,3 +263,27 @@ body[data-look=light] #gate .card{background:#fff!important;border:1px solid #d8
 .profilePhotoWrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;color:var(--muted);font-size:13px}.profilePhoto{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid var(--accent);box-shadow:0 5px 18px #18354a20}.profilePhotoWrap img[hidden]{display:none}
 
 .diaryAuthorLink{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.diaryAuthorLink:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}.memberProfileCard{align-items:center;text-align:center;gap:10px;padding:22px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px}.memberProfileCard h3{margin:4px 0}.memberProfileAvatar{width:112px;height:112px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--mine);color:var(--accent);font-size:38px;border:3px solid var(--accent)}.memberProfileAvatar img{width:100%;height:100%;object-fit:cover}.memberProfileStatus,.memberProfileBio{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.memberProfileStatus{color:var(--accent)}.memberProfileBio{line-height:1.8}.memberProfileStats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13px}.memberProfileCard button{margin-top:8px}
+
+
+/* Private call experience */
+.callOverlay{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(14px,3vw,30px);overflow:auto;background:radial-gradient(ellipse at 50% 0,#e9f2f1 0%,#f8fafc 55%,#e8eef5 100%);color:#18343b}
+.callOverlay.visible{display:flex}
+.callOverlay h2{margin:0;text-align:center;font-size:clamp(20px,4vw,30px);color:#176b69}
+.callHint{max-width:560px;margin:0;text-align:center;font-size:13px;line-height:1.7;color:#60777a}
+.callVideoStage{position:relative;display:grid;place-items:center;width:min(100%,850px);min-height:180px;max-height:62dvh;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#173b42,#10242e);box-shadow:0 18px 55px #18343b30;border:1px solid #b9d5d3}
+.callRemoteVideo{width:100%;height:100%;max-height:62dvh;object-fit:contain;background:#10242e}
+.callLocalVideo{position:absolute;inset-inline-end:14px;bottom:14px;width:clamp(92px,20vw,190px);aspect-ratio:4/3;object-fit:cover;border:2px solid #fff;border-radius:16px;background:#1a2930;box-shadow:0 5px 20px #0005}
+.callLocalVideo[hidden],.callRemoteVideo[hidden]{display:none}
+.callVideoStage.audioOnly{aspect-ratio:auto;min-height:190px;max-height:30dvh;width:min(100%,560px)}
+.callVideoStage.audioOnly .callRemoteVideo{display:none}
+.callVideoStage.audioOnly:after{content:'☎';display:grid;place-items:center;width:108px;height:108px;border-radius:50%;font-size:48px;color:#fff;background:linear-gradient(145deg,#159b91,#176b69);box-shadow:0 0 0 14px #ffffff18}
+.callControls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;width:min(100%,680px)}
+.callIconButton{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:54px;min-height:54px;padding:12px;border:1px solid #c6d9d8;border-radius:18px;background:#fff;color:#24565a;box-shadow:0 5px 16px #173b4214;font-size:14px;font-weight:700}
+.callIconButton svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.callIconButton.callEnd{background:#fff0ef;border-color:#f0c2bd;color:#b43e36}
+.callIconButton.callAccept{background:#e2f6ec;border-color:#a9ddc0;color:#167747}
+.callIconButton.muted{background:#fff1dc;border-color:#f0d2a4;color:#985d0a}
+.callIconButton:active{transform:scale(.96)}
+.dmHeaderTools .callIconButton{width:42px;height:42px;min-width:42px;min-height:42px;padding:8px;border-radius:14px;background:#e8f4f2;color:#176b69;border:1px solid #bddbd7}
+.dmHeaderTools .callIconButton svg{width:21px;height:21px}
+@media(max-width:600px){.callOverlay{justify-content:flex-start;padding:calc(18px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}.callVideoStage{width:100%;min-height:220px;max-height:55dvh;border-radius:18px}.callRemoteVideo{max-height:55dvh}.callLocalVideo{width:112px;inset-inline-end:9px;bottom:9px}.callControls{gap:8px}.callIconButton{min-width:52px;min-height:52px;border-radius:16px}.dmHeaderTools .callIconButton{width:40px;height:40px;min-width:40px;min-height:40px}}
