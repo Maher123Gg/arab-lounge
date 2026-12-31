@@ -287,3 +287,10 @@ body[data-look=light] #gate .card{background:#fff!important;border:1px solid #d8
 .dmHeaderTools .callIconButton{width:42px;height:42px;min-width:42px;min-height:42px;padding:8px;border-radius:14px;background:#e8f4f2;color:#176b69;border:1px solid #bddbd7}
 .dmHeaderTools .callIconButton svg{width:21px;height:21px}
 @media(max-width:600px){.callOverlay{justify-content:flex-start;padding:calc(18px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}.callVideoStage{width:100%;min-height:220px;max-height:55dvh;border-radius:18px}.callRemoteVideo{max-height:55dvh}.callLocalVideo{width:112px;inset-inline-end:9px;bottom:9px}.callControls{gap:8px}.callIconButton{min-width:52px;min-height:52px;border-radius:16px}.dmHeaderTools .callIconButton{width:40px;height:40px;min-width:40px;min-height:40px}}
+
+.input-row #sendMedia{flex:0 0 42px;min-width:42px;height:42px;border-radius:14px;background:#e8f4f2;color:#176b69;border:1px solid #bddbd7;font-size:25px;font-weight:700}
+.input-row #sendMedia:disabled{opacity:.55}
+.mediaUploadStatus{position:absolute;bottom:100%;inset-inline-start:8px;padding:5px 9px;border-radius:8px;background:var(--panel,#fff);color:var(--muted,#60777a);font-size:12px}
+.mediaUploadStatus:empty{display:none}
+.privateMedia{display:block;max-width:min(100%,520px);max-height:420px;object-fit:contain;border-radius:14px;margin:6px 0;background:#111}
+@media(max-width:600px){.input-row #sendMedia{flex-basis:38px;min-width:38px;height:40px}.privateMedia{max-height:300px}}
