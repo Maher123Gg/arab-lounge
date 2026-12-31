@@ -43,3 +43,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .connectionBanner{flex-shrink:0;padding:10px 12px;background:var(--mine);color:var(--ink);border-block-start:1px solid var(--accent);font-size:13px;overflow-wrap:anywhere}.connectionBanner[hidden]{display:none!important}body[data-connection=offline] #status{color:var(--accent)}
+
+/* Royal bronze */
+body:not([data-look=light]){--bg:#100b08;--card:#21160f;--mine:#38251a;--line:#79582f;--ink:#fff1d7;--accent:#edc36e;--highlight:#ffe5a0;--muted:#d0b99a;--onaccent:#211207}
+body:not([data-look=light]) #gate{--entryBg:#100b08;--entryCard:#21160f;--entryInk:#fff1d7;--entryMuted:#d0b99a;--entryLine:#79582f;--entryGold:#edc36e;background:radial-gradient(ellipse at 50% 0,#775024,transparent 55%),#100b08}
+body:not([data-look=light]) #gate .card{background:linear-gradient(155deg,#49301b,#21160f 45%);box-shadow:0 0 36px #dca54a30,inset 0 0 0 5px #dca54a18;border-color:#dca54a}
+body:not([data-look=light]) header,body:not([data-look=light]) #heading,body:not([data-look=light]) nav{background:linear-gradient(180deg,#3c291a,#19110c);border-color:#9c7139}
+body:not([data-look=light]) #messages{background:radial-gradient(ellipse at 50% 0,#b47b2930,transparent 60%),repeating-linear-gradient(135deg,#d9a95c06 0 1px,transparent 1px 24px),#100b08}
+body:not([data-look=light]) #roomList button{background:linear-gradient(145deg,#49301c,#20150e);border:1px solid #79582f;box-shadow:inset 0 1px #e6bb6740,0 4px 8px #0005;border-radius:22px 22px 12px 12px}
+body:not([data-look=light]) #roomList button.active{border-color:#edc36e;box-shadow:0 0 12px #edc36e35}
+body:not([data-look=light]) .avatar,body:not([data-look=light]) .miniAvatar{border:2px solid #edc36e;background:radial-gradient(circle,#795128,#21160f);box-shadow:0 0 0 2px #79582f,0 0 10px #edc36e30;overflow:hidden}
+body:not([data-look=light]) .primary{background:linear-gradient(160deg,#ffe5a0,#c18b39);color:#211207}
+body.dmMode:not([data-look=light]) #messages{background:radial-gradient(ellipse at 90% 0,#783d284f,transparent 65%),#170e0c}
+body.dmMode:not([data-look=light]) #messages .bubble{background:#352019;border-color:#79582f;color:#fff1d7}
+body.dmMode:not([data-look=light]) #messages .bubble.mine{background:#563b24;border-color:#b4874b}
+body.dmMode:not([data-look=light]) .dmHeaderTools button,body.dmMode:not([data-look=light]) .privateActions button{background:#38251a;color:#ffe5a0;border-color:#79582f}
+nav button{transition:background .22s,color .22s,transform .22s;border-radius:14px}
+nav button.active{box-shadow:inset 0 2px var(--accent)}
+button:active:not(:disabled){transform:scale(.97)}
+#settings:not(.hidden) .card{animation:royalEnter .26s ease-out both}
+@keyframes royalEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes royalRoom{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes royalPeople{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:760px){body[data-view=rooms] #rooms,body[data-view=people] #people{width:100%;box-shadow:0 0 25px #0008}body[data-view=rooms] #rooms{animation:royalRoom .25s ease-out both}body[data-view=people] #people{animation:royalPeople .25s ease-out both}body[data-view=chat] .chat{animation:royalEnter .2s ease-out both}nav{gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom))}#gate .entryLayout{gap:18px}}
+@media(prefers-reduced-motion:reduce){nav button,#settings .card,main>aside,.chat{animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}}
