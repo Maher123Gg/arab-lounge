@@ -87,3 +87,12 @@ main,.chat,#messages,#heading,#form,header,nav{min-width:0;max-width:100%}
 @media(max-width:380px){header strong{font-size:14px}#roomList{grid-template-columns:repeat(2,minmax(0,1fr))}#roomList button{gap:5px;padding:8px}.roomCardName{overflow-wrap:anywhere}nav{margin-inline:3px}#heading{gap:4px}#messages{padding:6px}}
 @media(max-height:500px) and (max-width:1000px){#levelbar,#typingLocal:empty{display:none}nav button{min-height:44px}nav{margin-block:2px}header{min-height:40px}#settings .card{max-height:95dvh}}
 @media(pointer:coarse){button{touch-action:manipulation}input,select{font-size:16px}}
+
+/* Desktop composer toolbars */
+@media(min-width:761px){
+#royalTools,#quickEmoji{display:flex;align-items:center;gap:6px;flex-shrink:0;min-width:0;max-width:100%;overflow-x:auto;padding:6px 10px;background:var(--card);border-top:1px solid var(--line);scrollbar-width:thin}
+#royalTools button,#quickEmoji button{flex:0 0 auto;min-height:36px;border-radius:12px;white-space:nowrap;color:var(--ink);background:var(--mine)}
+#royalTools button:hover,#quickEmoji button:hover{color:var(--accent);border-color:var(--accent)}
+#quickEmoji button{font-size:20px;min-width:36px;padding:3px 6px}
+#royalTools:empty,#quickEmoji:empty{display:none}
+}
