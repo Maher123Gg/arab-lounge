@@ -53,3 +53,6 @@ INSERT INTO rooms(name,slug) VALUES ('العامة','room-1'),
 ('الألعاب','room-34'),
 ('التعارف','room-35') ON CONFLICT(name) DO NOTHING;
 UPDATE messages SET room_id=rooms.id FROM rooms WHERE messages.room=rooms.name AND messages.room_id IS NULL;
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS age SMALLINT CHECK (age BETWEEN 18 AND 100);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS gender TEXT CHECK (gender IN ('ذكر','أنثى','أفضل عدم الإفصاح'));
