@@ -41,3 +41,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #status{flex-shrink:1}
 @media(max-width:760px){header{flex-wrap:wrap}nav{padding-bottom:env(safe-area-inset-bottom);flex-shrink:0}nav button{min-width:0;min-height:52px;overflow-wrap:anywhere}form .primary{width:44px}#msg{min-height:44px}#gate .entryLayout{display:grid;grid-template-columns:minmax(0,1fr)}#gate .card{width:100%;padding-inline:16px}#gate .authActions{flex-wrap:wrap}#gate .authActions button{flex-basis:120px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.connectionBanner{flex-shrink:0;padding:10px 12px;background:var(--mine);color:var(--ink);border-block-start:1px solid var(--accent);font-size:13px;overflow-wrap:anywhere}.connectionBanner[hidden]{display:none!important}body[data-connection=offline] #status{color:var(--accent)}
