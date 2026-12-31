@@ -21,7 +21,8 @@ function show(t){label.textContent=t;panel.hidden=false;panel.classList.add('vis
 function hide(){panel.hidden=true;panel.classList.remove('visible')}
 function signal(x,data){if(call!==x)return;if(!x.id||!x.accepted){x.pendingSignals.push(data);return}s.emit('call:signal',{id:x.id,data})}
 function flushSignals(x){if(call!==x||!x.id||!x.accepted)return;for(const data of x.pendingSignals.splice(0))s.emit('call:signal',{id:x.id,data})}
-function stop(notify=true){const x=call;call=null;if(x){if(notify&&x.id)s.emit('call:end',{id:x.id});clearInterval(x.clock);x.pc?.close();x.stream?.getTracks().forEach(t=>t.stop())}remote.srcObject=local.srcObject=null;hide();actions.replaceChildren();videoStage.classList.remove('audioOnly')}
+function stop(notify=true){const x=call;call=null;if(x){if(notify&&x.id)s.emit('call:end',{id:x.id});clearInterval(x.clock);clearTimeout(x.connectTimer);x.pc?.close();x.stream?.getTracks().forEach(t=>t.stop())}remote.srcObject=local.srcObject=null;hide();actions.replaceChildren();videoStage.classList.remove('audioOnly')}
+function armConnection(x){clearTimeout(x.connectTimer);x.connectTimer=setTimeout(()=>{if(call===x&&x.pc?.connectionState!=='connected')fail('انتهت مهلة الاتصال. تحقق من الشبكة وأعد المحاولة.')},30000)}
 function fail(message='تعذر إكمال الاتصال. تحقق من أذونات الميكروفون والكاميرا والشبكة.'){stop();alert(message)}
 function controls(x){
  actions.replaceChildren();
@@ -43,7 +44,7 @@ async function prepare(x){
  stream.getTracks().forEach(t=>pc.addTrack(t,stream));
  pc.onicecandidate=e=>{if(e.candidate)signal(x,{candidate:e.candidate.toJSON()})};
  pc.ontrack=e=>{const incoming=e.streams?.[0];if(incoming){remote.srcObject=incoming;remote.play().catch(()=>{})}};
- pc.onconnectionstatechange=()=>{if(call!==x)return;if(pc.connectionState==='connected'){if(!x.clock){const started=Date.now();label.textContent='تم الاتصال • 00:00';x.clock=setInterval(()=>{if(call!==x)return;const n=Math.floor((Date.now()-started)/1000);label.textContent='تم الاتصال • '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')},1000)}}else if(['failed','closed'].includes(pc.connectionState)&&pc.connectionState==='failed')fail('تعذر إنشاء مسار الاتصال. قد تحتاج الشبكة إلى خادم TURN.')}
+ pc.onconnectionstatechange=()=>{if(call!==x)return;if(pc.connectionState==='connected'){clearTimeout(x.connectTimer);if(!x.clock){const started=Date.now();label.textContent='تم الاتصال • 00:00';x.clock=setInterval(()=>{if(call!==x)return;const n=Math.floor((Date.now()-started)/1000);label.textContent='تم الاتصال • '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')},1000)}}else if(['failed','closed'].includes(pc.connectionState)&&pc.connectionState==='failed')fail('تعذر إنشاء مسار الاتصال. قد تحتاج الشبكة إلى خادم TURN.')}
  ;
  controls(x)
 }
@@ -67,13 +68,13 @@ s.on('call:incoming',m=>{
  const x=call={...m,queue:[],pendingSignals:[],accepted:false};
  show((m.name||'عضو')+' • '+(m.mode==='video'?'مكالمة فيديو واردة':'مكالمة صوتية واردة'));
  actions.replaceChildren(
-  iconButton(svg('M5 12a7 7 0 0 1 14 0v5h-4v-5h4M5 12v5h4v-5H5'),'قبول المكالمة',async()=>{actions.replaceChildren();try{await prepare(x);if(call===x){x.accepted=true;s.emit('call:accept',{id:x.id});flushSignals(x);show('جارٍ توصيل المكالمة…')}}catch(e){if(call===x)fail(e?.name==='NotAllowedError'?'اسمح باستخدام الميكروفون والكاميرا لقبول المكالمة.':'تعذر تجهيز المكالمة على هذا الجهاز.')}},'callAccept'),
+  iconButton(svg('M5 12a7 7 0 0 1 14 0v5h-4v-5h4M5 12v5h4v-5H5'),'قبول المكالمة',async()=>{actions.replaceChildren();try{await prepare(x);if(call===x){x.accepted=true;armConnection(x);s.emit('call:accept',{id:x.id});flushSignals(x);show('جارٍ توصيل المكالمة…')}}catch(e){if(call===x)fail(e?.name==='NotAllowedError'?'اسمح باستخدام الميكروفون والكاميرا لقبول المكالمة.':'تعذر تجهيز المكالمة على هذا الجهاز.')}},'callAccept'),
   iconButton(svg('M6 6l12 12M6 18 18 6'),'رفض المكالمة',()=>stop(),'callEnd')
  );
 });
 s.on('call:accepted',async m=>{
  const x=call;if(!x||x.id!==m.id)return;
- x.accepted=true;flushSignals(x);
+ x.accepted=true;armConnection(x);flushSignals(x);
  try{const offer=await x.pc.createOffer();await x.pc.setLocalDescription(offer);signal(x,{description:x.pc.localDescription});show('جارٍ إنشاء الاتصال…')}
  catch{if(call===x)fail()}
 });
@@ -89,7 +90,7 @@ s.on('call:end',m=>{if(call?.id===m.id)stop(false)});
 s.on('disconnect',()=>stop(false));
 })();
 
-;(()=>{const heading=$('heading'),bar=document.querySelector('.privateActions'),buttons=[...bar.querySelectorAll('button')].slice(-2),back=btn('↩',()=>selectRoom(room)),tools=el('div',null,'dmHeaderTools');back.title='العودة للغرفة';tools.append(back,...buttons);heading.append(tools);buttons.forEach((b,i)=>{b.textContent=i?'📹':'📞';b.title=i?'مكالمة فيديو':'مكالمة صوتية';b.setAttribute('aria-label',b.title)});function sync(){document.body.classList.toggle('dmMode',!!peer);tools.hidden=!peer;heading.querySelector('.avatar').textContent=peer?peer.name[0]:'#';if(peer)$('subtitle').textContent='محادثة خاصة • '+(users.some(u=>u.id===peer.id)?'متصل الآن':'غير متصل');buttons.forEach(b=>b.disabled=!peer||!s.connected||!users.some(u=>u.id===peer.id))}const p=selectPeer,q=selectRoom;selectPeer=function(u){p(u);sync()};selectRoom=function(r){q(r);sync()};s.on('roster',sync);s.on('disconnect',sync);s.on('connect',sync);sync()})();
+;(()=>{const heading=$('heading'),bar=document.querySelector('.privateActions'),buttons=[...bar.querySelectorAll('button')].slice(-2),back=btn('↩',()=>selectRoom(room)),tools=el('div',null,'dmHeaderTools');back.title='العودة للغرفة';tools.append(back,...buttons);heading.append(tools);buttons.forEach((b,i)=>{b.classList.add('callStart');b.title=i?'مكالمة فيديو':'مكالمة صوتية';b.setAttribute('aria-label',b.title)});function sync(){document.body.classList.toggle('dmMode',!!peer);tools.hidden=!peer;heading.querySelector('.avatar').textContent=peer?peer.name[0]:'#';if(peer)$('subtitle').textContent='محادثة خاصة • '+(users.some(u=>u.id===peer.id)?'متصل الآن':'غير متصل');buttons.forEach(b=>b.disabled=!peer||!s.connected||!users.some(u=>u.id===peer.id))}const p=selectPeer,q=selectRoom;selectPeer=function(u){p(u);sync()};selectRoom=function(r){q(r);sync()};s.on('roster',sync);s.on('disconnect',sync);s.on('connect',sync);sync()})();
 
 ;(()=>{const h=$('heading'),avatar=h.querySelector('.avatar'),tools=h.querySelector('.dmHeaderTools'),inbox=[...document.querySelectorAll('header button')].find(b=>b.textContent.includes('الخاص'));const members=btn('الأعضاء',()=>{const p=$('settingsCard');p.replaceChildren(el('h2','أعضاء # '+room));for(const u of users.filter(u=>u.room===room))p.append(btn(u.name,()=>showMember(u)));p.append(btn('إغلاق',closePanel));$('settings').classList.remove('hidden')});h.append(members);const menu=btn('⋮',()=>{if(peer)showMember(peer)});menu.setAttribute('aria-label','خيارات المحادثة والحظر والإبلاغ');tools.append(menu);const back=tools.querySelector('button');back.title='قائمة المحادثات';back.onclick=()=>inbox?.click();function sync(){members.hidden=!!peer;$('profileQuick').classList.add('hidden');$('roomCount').hidden=!!peer;avatar.textContent=peer?peer.name[0]:'#';if(peer){const u=users.find(u=>u.id===peer.id);$('subtitle').textContent=s.connected&&u?'● متصل الآن':'○ غير متصل';const photo=u?.avatar_url||peer.avatar_url;if(photo){try{const url=new URL(photo,location.origin);if(url.protocol==='https:'||url.origin===location.origin){const img=el('img');img.src=url.href;img.alt=peer.name;img.onerror=()=>{avatar.textContent=peer.name[0]};avatar.replaceChildren(img)}}catch{}}}else $('subtitle').textContent='غرفة عامة';}const p=selectPeer,q=selectRoom;selectPeer=function(u){p(u);sync()};selectRoom=function(r){q(r);sync()};s.on('roster',sync);s.on('disconnect',sync);sync()})();
 
