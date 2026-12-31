@@ -1,7 +1,8 @@
 const express=require('express'),http=require('http'),{Server}=require('socket.io'),crypto=require('crypto');
-const app=express(),server=http.createServer(app),io=new Server(server,{maxHttpBufferSize:2e6, cors:{origin:true,credentials:true}});
+function allowedOrigin(req){const origin=req.headers.origin;if(!origin)return true;try{const u=new URL(origin);return ['http:','https:'].includes(u.protocol)&&(u.host===req.headers.host||origin===process.env.PUBLIC_ORIGIN)}catch{return false}}
+const app=express(),server=http.createServer(app),io=new Server(server,{maxHttpBufferSize:2e6, allowRequest:(req,done)=>done(null,allowedOrigin(req))});
 for(const method of ['get','post','put','patch','delete']){const original=app[method].bind(app);app[method]=(path,...handlers)=>handlers.length?original(path,...handlers.map(fn=>(req,res,next)=>Promise.resolve().then(()=>fn(req,res,next)).catch(next))):original(path);}
-app.disable('x-powered-by');app.use(express.json({limit:'2mb'}));app.use(express.static('public'));
+app.disable('x-powered-by');app.use((req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'same-origin'});if(req.path.startsWith('/api/')){res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)&&!allowedOrigin(req))return res.sendStatus(403);}next()});app.use(express.json({limit:'2mb'}));app.use(express.static('public'));
 const rooms=["العامة","سوريا","لبنان","العراق","مصر","الخليج","المغرب العربي","السعودية","الأردن","فلسطين","اليمن","الإمارات","الكويت","قطر","البحرين","عمان","السودان","الصومال","موريتانيا","جيبوتي","جزر القمر","الجزائر","تونس","ليبيا","المغرب","القاهرة","الرياض","جدة","بغداد","دمشق","بيروت","المغتربون","الموسيقى","الألعاب","التعارف"];
 const users=new Map(),histories=new Map(),typingTimes=new Map(),blocked=new Map();
 let pool=null;
