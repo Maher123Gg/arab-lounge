@@ -67,3 +67,12 @@ button:active:not(:disabled){transform:scale(.97)}
 @keyframes royalPeople{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:760px){body[data-view=rooms] #rooms,body[data-view=people] #people{width:100%;box-shadow:0 0 25px #0008}body[data-view=rooms] #rooms{animation:royalRoom .25s ease-out both}body[data-view=people] #people{animation:royalPeople .25s ease-out both}body[data-view=chat] .chat{animation:royalEnter .2s ease-out both}nav{gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom))}#gate .entryLayout{gap:18px}}
 @media(prefers-reduced-motion:reduce){nav button,#settings .card,main>aside,.chat{animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}}
+
+/* Premium app shell */
+.premiumSummary{padding:16px 12px;border:1px solid var(--line);border-radius:20px;background:var(--mine);margin-bottom:14px}.premiumSummary h2{color:var(--accent);font-size:22px}.premiumSummary p{color:var(--muted);font-size:13px}
+#roomList button{min-height:76px;gap:12px}.roomCardName{flex:1;min-width:0;font-weight:700}#roomList .avatar{width:46px;height:46px;font-size:23px}#roomList small{border-radius:20px;background:var(--bg);padding:4px 9px;color:var(--ink)}
+#messages .bubble{font-family:var(--premiumFont,Cairo),Tahoma,sans-serif}
+.premiumPrefs{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;margin-block:8px}.premiumPrefs input,.premiumPrefs select{width:100%}
+.premiumMusic{display:flex;align-items:center;gap:6px;padding:6px;background:var(--card);border-top:1px solid var(--line);flex-shrink:0}.premiumMusic audio{flex:1;min-width:0;max-width:100%;height:42px}
+.mobileRoomBack{display:none}
+@media(max-width:760px){.mobileRoomBack{display:block}nav{margin:4px 8px max(6px,env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:24px;padding:5px;gap:2px;box-shadow:0 6px 20px #0005}nav button{font-size:10px;min-height:54px;padding:4px 0}nav button.active{flex:1.35;background:var(--mine)}nav svg{width:19px;height:19px}#rooms,#people{padding:14px}#roomList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}#roomList button{margin:0;flex-wrap:wrap;min-height:100px;padding:10px}#roomList .avatar{width:38px;height:38px}#roomList small{margin-inline-start:auto}#settings .card{border-radius:28px 28px 0 0}}
