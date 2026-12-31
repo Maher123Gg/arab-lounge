@@ -117,3 +117,67 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{p
 
 /* Hide both quick tool rows on all screen sizes. */
 #royalTools,#quickEmoji{display:none!important}
+
+
+/* Lamma Lounge — Elegant Light theme (selected by user) */
+body[data-look="gold"],body[data-look="light"]{
+ --bg:#edf5fb;--card:#ffffff;--mine:#dceeff;--line:#c8ddeb;
+ --ink:#183247;--accent:#1686a8;--highlight:#075c80;--muted:#607b8d;--onaccent:#ffffff;
+ color:var(--ink);
+ background:linear-gradient(145deg,#f5faff 0%,#e8f3fa 55%,#f8fbfe 100%)!important;
+}
+body[data-look="gold"] header.topbar,body[data-look="light"] header.topbar{
+ background:rgba(255,255,255,.96)!important;color:#17384e!important;
+ border-bottom:1px solid #d5e5ef!important;box-shadow:0 3px 18px rgba(37,89,120,.08)!important;
+}
+header strong{color:#176b8d!important}
+header button,#royalAccount button{
+ color:#24516b!important;background:#f2f8fc!important;border:1px solid #d5e5ef!important;
+}
+header button:hover,#royalAccount button:hover{background:#e4f2fa!important;border-color:#76b9d1!important}
+#status{color:#548096!important}
+main.layout{background:transparent!important}
+main.layout>aside,section.chat{
+ background:#fff!important;border:1px solid #d6e5ee!important;border-radius:18px!important;
+ box-shadow:0 8px 26px rgba(39,87,116,.07)!important;color:#183247!important;
+}
+main.layout>aside h3{color:#176b8d!important}
+aside input,#msg{
+ background:#f6fafc!important;border:1px solid #d5e4ed!important;color:#183247!important;
+}
+#roomList button,#peopleList button{color:#294b60!important}
+#roomList button:hover,#peopleList button:hover{background:#edf7fc!important;border-color:#c5e1ef!important}
+#roomList button.active{background:#e5f4fb!important;border-color:#8fc8df!important;color:#075c80!important;box-shadow:inset 3px 0 #1686a8!important}
+#roomList small{color:#1686a8!important}
+#royalProfile{border-bottom:1px solid #e1edf3!important}
+#royalProfile h3{color:#24516b!important}
+#heading{
+ background:linear-gradient(100deg,#f5fbff,#eaf5fb)!important;
+ border-bottom:1px solid #d7e8f1!important;color:#183247!important;
+}
+#heading .avatar{background:#dceef7!important;border-color:#9fcbdc!important;color:#176b8d!important}
+#heading b{color:#164d69!important}
+#heading small,#levelbar{color:#688397!important}
+#levelbar{background:#f8fbfd!important;border-bottom:1px solid #e3edf3!important}
+#levelbar progress{accent-color:#1686a8!important}
+#messages{background:linear-gradient(180deg,#fbfdff,#f5f9fc)!important}
+.bubble{background:#fff!important;border:1px solid #dce8ef!important;color:#203e52!important;box-shadow:0 3px 12px rgba(42,91,119,.06)!important}
+.bubble.mine{background:linear-gradient(135deg,#e5f4fc,#d7edfa)!important;border-color:#b9ddec!important;color:#16435c!important}
+.bubble b{color:#176b8d!important}.bubble small{color:#71899a!important}
+.systemRow{background:#f0f7fb!important;border-color:#d6e7f0!important;color:#4b6b7e!important}
+#form{background:#fff!important;border-top:1px solid #dce8ef!important}
+#form #emoji{background:#f1f8fc!important;border-color:#d6e6ef!important;color:#32647c!important}
+#msg:focus{border-color:#65aec9!important;box-shadow:0 0 0 3px rgba(22,134,168,.12)!important}
+#form .primary{background:linear-gradient(145deg,#27a0c2,#08779e)!important;color:#fff!important;box-shadow:0 4px 12px rgba(13,110,148,.18)!important}
+#nav{background:rgba(255,255,255,.98)!important;border-top:1px solid #d9e7ef!important}
+#nav button{color:#688397!important}
+#nav button.active{background:#e7f4fa!important;color:#086b91!important;border:1px solid #b8dce9!important}
+.vip{border-color:#9dcddd!important;color:#167b9e!important}
+.connectionBanner{background:#fff4e8!important;color:#86511f!important;border-bottom:1px solid #f1d6b7!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1686a8!important;outline-offset:2px}
+#settings .card{background:#fff;color:#183247}
+@media(max-width:760px){
+ header.topbar{background:#fff!important}
+ main.layout>.chat{background:#fff!important}
+ nav#nav{background:#fff!important}
+}
