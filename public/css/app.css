@@ -223,3 +223,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  #nav{gap:2px;padding-inline:3px}
  #nav button{font-size:10px;line-height:1.2;padding:6px 2px}
 }
+
+
+/* Give the conversation more room for simultaneous message visibility */
+@media(min-width:1100px){
+ main.layout{grid-template-columns:minmax(155px,17%) minmax(0,1fr) minmax(150px,16%)!important;gap:8px!important;padding:8px!important}
+ section.chat{width:100%;min-width:0}
+ #messages{padding:12px clamp(14px,1.5vw,24px)!important;gap:8px!important}
+ .bubble{max-width:min(88%,820px)!important}
+}
+@media(min-width:761px) and (max-width:1099px){
+ main.layout{grid-template-columns:minmax(135px,19%) minmax(0,1fr) minmax(130px,18%)!important;gap:6px!important;padding:6px!important}
+ #messages{padding:10px!important}
+ .bubble{max-width:92%!important}
+}
+@media(max-width:760px){
+ main.layout>.chat{width:100%!important;max-width:none!important}
+ #messages{flex:1 1 0;min-height:0;padding:8px!important;gap:7px!important}
+ #heading{min-height:48px!important}
+ #levelbar{min-height:25px!important;padding-block:3px!important}
+ #form{padding-block:5px!important}
+}
