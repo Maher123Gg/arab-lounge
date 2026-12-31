@@ -256,3 +256,6 @@ body[data-look=light] #gate{--entryBg:#f4f7fb!important;--entryCard:#fff!importa
 body[data-look=light] #gate .card{background:#fff!important;border:1px solid #d8e3ec!important;border-radius:22px!important;box-shadow:0 18px 55px #18354a16!important}
 @media(min-width:761px){main{grid-template-columns:210px minmax(0,1fr) 205px}#messages{padding:16px 20px;gap:10px}}
 @media(max-width:760px){#messages{padding:8px 10px 12px}.bubble{max-width:92%}}
+
+.diaryFeed{display:grid;gap:10px;margin-top:12px;max-height:52vh;overflow:auto;min-width:0}.diaryComposer{display:block;width:100%;resize:vertical;min-height:84px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink)}.diaryPost{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.diaryHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.diaryHead small{margin-inline-start:auto}.diaryBody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:12px 0}.diaryPost button{padding:6px 12px}.diaryPost button.liked{color:#d64b78;border-color:#d64b78}.diaryHint{color:var(--muted);text-align:center;padding:16px}
+@media(max-width:760px){.diaryFeed{max-height:48vh}.diaryPost{padding:10px}}
