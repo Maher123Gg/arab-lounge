@@ -4,13 +4,25 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "lint": "node --check server.js && node --check public/js/app.js && node --check public/js/ui.js",
-    "build": "npm run lint",
-    "test": "npm run lint && node -e \"const assert=require('assert'),fs=require('fs');const sql=fs.readFileSync('db/schema.sql','utf8');for(const t of ['users','rooms','messages','friendships','favorites','presence'])assert(sql.includes('CREATE TABLE IF NOT EXISTS '+t));assert.equal((sql.match(/'room-[0-9]+'/g)||[]).length,35);console.log('Schema smoke checks passed')\""
+    "prestart": "npm run build",
+    "serve": "node server.js",
+    "lint": "tsc --noEmit && node --check server.js",
+    "build": "npm run lint && vite build",
+    "test": "npm run build && node -e \"const assert=require('assert'),fs=require('fs');const sql=fs.readFileSync('db/schema.sql','utf8');for(const t of ['users','rooms','messages','friendships','favorites','presence'])assert(sql.includes('CREATE TABLE IF NOT EXISTS '+t));assert.equal((sql.match(/'room-[0-9]+'/g)||[]).length,35);console.log('Schema smoke checks passed')\""
   },
   "dependencies": {
     "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "socket.io": "^4.8.1",
-    "pg": "^8.13.1"
+    "socket.io-client": "4.8.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
   }
 }
